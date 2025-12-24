@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáng sinh Yêu Thương</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(1200px 800px at 10% -10%, #2d1b4e 0%, transparent 60%),
+                        radial-gradient(1000px 600px at 110% 10%, #1a3a3a 0%, transparent 60%),
+                        #0f0f14;
+            color: #eef2ff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Hiệu ứng tuyết rơi */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 1;
+            user-select: none;
+            cursor: default;
+            font-size: 1.5em;
+            opacity: 0.8;
+            animation: snowfall linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        /* Video Banner */
+        .video-banner {
+            width: 95%;
+            max-width: 95%;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(255, 110, 169, 0.1), rgba(255, 209, 86, 0.1));
+            margin: 20px auto;
+            border-radius: 15px;
+        }
+
+        .banner-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .video-banner {
+                width: 95%;
+                height: 350px;
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            background: linear-gradient(90deg, #ff6ea9, #ffd166, #ff6ea9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            animation: glow 2s ease-in-out infinite;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(255, 110, 169, 0.3);
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 110, 169, 0.5));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 110, 169, 0.8));
+            }
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            color: #c9d3ff;
+            margin-bottom: 20px;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .countdown {
+            font-size: 1.2em;
+            background: linear-gradient(180deg, rgba(255, 110, 169, 0.2), rgba(255, 209, 86, 0.2));
+            padding: 15px 30px;
+            border-radius: 10px;
+            display: inline-block;
+            border: 2px solid #ff6ea9;
+            margin-top: 20px;
+        }
+
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ff6ea9, #ff9fc2);
+            color: #0c0c12;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 110, 169, 0.4);
+            z-index: 100;
+            letter-spacing: 0.5px;
+        }
+
+        .music-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 25px rgba(255, 110, 169, 0.6);
+        }
+
+        .music-btn:active {
+            transform: scale(0.96);
+        }
+
+        .music-icon {
+            font-size: 1.3em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .music-btn.paused .music-icon {
+            animation: none;
+            opacity: 0.6;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        .music-text {
+            display: none;
+        }
+
+        @media (min-width: 600px) {
+            .music-text {
+                display: inline;
+            }
+        }
+
+        /* Section */
+        section {
+            margin: 40px 0;
+            background: linear-gradient(180deg, rgba(21, 26, 43, 0.8), rgba(14, 18, 36, 0.8));
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #2a2f45;
+            backdrop-filter: blur(10px);
+        }
+
+        section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            background: linear-gradient(90deg, #ffd166, #ff9fc2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Kỷ niệm */
+        .memories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .memory-card {
+            background: linear-gradient(135deg, rgba(255, 110, 169, 0.15), rgba(255, 209, 86, 0.15));
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #384062;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        .memory-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .memory-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff6ea9;
+            box-shadow: 0 10px 30px rgba(255, 110, 169, 0.3);
+        }
+
+        .memory-card h3 {
+            background: linear-gradient(90deg, #ff6ea9, #ffd166);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .memory-card p {
+            color: #c9d3ff;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #384062;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: linear-gradient(135deg, rgba(255, 110, 169, 0.15), rgba(255, 209, 86, 0.15));
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            border-color: #ff6ea9;
+            box-shadow: 0 10px 30px rgba(255, 110, 169, 0.4);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            filter: brightness(1.1);
+        }
+
+        .gallery-caption {
+            padding: 15px;
+            text-align: center;
+            color: #c9d3ff;
+            font-size: 0.95em;
+            background: linear-gradient(180deg, rgba(21, 26, 43, 0.9), rgba(14, 18, 36, 0.9));
+            margin: 0;
+            border-top: 1px solid #2a2f45;
+        }
+
+        /* Image Modal */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .image-modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-modal-content {
+            position: relative;
+            max-width: 95vw;
+            max-height: 95vh;
+            animation: slideUp 0.5s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-modal img {
+            max-width: 95vw;
+            max-height: 95vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 20px;
+            border: 3px solid #ff6ea9;
+            box-shadow: 0 20px 60px rgba(255, 110, 169, 0.5);
+        }
+
+        .image-close {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            color: #ff6ea9;
+            font-size: 48px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 2001;
+            background: rgba(0, 0, 0, 0.5);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .image-close:hover {
+            color: #ffd166;
+            transform: scale(1.1);
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Video Player */
+        .video-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .video-player {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #384062;
+            background: linear-gradient(135deg, rgba(255, 110, 169, 0.15), rgba(255, 209, 86, 0.15));
+            box-shadow: 0 10px 30px rgba(255, 110, 169, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .video-player:hover {
+            border-color: #ff6ea9;
+            box-shadow: 0 15px 40px rgba(255, 110, 169, 0.4);
+            transform: translateY(-5px);
+        }
+
+        .video-player video {
+            width: 100%;
+            height: 340px;
+            display: block;
+            background: #000;
+            object-fit: cover;
+        }
+
+        .video-player video::-webkit-media-controls-panel {
+            background: linear-gradient(180deg, rgba(21, 26, 43, 0.9), rgba(14, 18, 36, 0.9));
+        }
+
+        .video-caption {
+            padding: 15px;
+            text-align: center;
+            color: #c9d3ff;
+            font-size: 1.05em;
+            background: linear-gradient(180deg, rgba(21, 26, 43, 0.9), rgba(14, 18, 36, 0.9));
+            margin: 0;
+            border-top: 1px solid #2a2f45;
+            font-weight: 600;
+        }
+
+        /* Responsive Video */
+        @media (max-width: 768px) {
+            .video-player {
+                max-width: 100%;
+            }
+
+            .video-player video {
+                height: 280px;
+            }
+        }
+
+        /* Gift Boxes */
+        .gifts-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+            justify-items: center;
+        }
+
+        .gift-box {
+            width: 160px;
+            height: 160px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .gift-box:hover {
+            transform: scale(1.08) rotateY(5deg);
+        }
+
+        .gift-box-top {
+            position: absolute;
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(135deg, #ff1744, #ff5252);
+            border-radius: 8px 8px 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(255, 23, 68, 0.3);
+        }
+
+        .gift-bow {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            box-shadow: -15px 0 0 -8px #ffd700,
+                        15px 0 0 -8px #ffd700,
+                        0 -10px 0 -5px #ffed4e;
+            animation: bowBounce 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bowBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .gift-box-front {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6ea9, #ff9fc2);
+            border: 3px solid #ff1744;
+            border-radius: 0 0 8px 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(255, 110, 169, 0.4),
+                        inset 0 2px 5px rgba(255, 255, 255, 0.2);
+            margin-top: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-box-front::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shine 2s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .gift-number {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gift-box:active {
+            transform: scale(0.98);
+        }
+
+        /* Gift Modal */
+        .gift-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(5px);
+            padding: 20px;
+            overflow: auto;
+        }
+
+        .gift-modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-modal-content {
+            background: linear-gradient(135deg, #151a2b, #0e1226);
+            border: 3px solid #ff6ea9;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 95%;
+            text-align: center;
+            animation: slideUp 0.5s;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(255, 110, 169, 0.5);
+        }
+
+        .gift-modal-content h2 {
+            color: #ff1744;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 23, 68, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .gift-modal-content p {
+            color: #c9d3ff;
+            font-size: 1.2em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .gift-modal-content .gift-amount {
+            color: #ffd700;
+            font-size: 1.8em;
+            font-weight: 700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            margin: 20px 0;
+        }
+
+        .gift-close-btn {
+            background: linear-gradient(135deg, #ff6ea9, #ff9fc2);
+            color: #0c0c12;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 110, 169, 0.4);
+        }
+
+        .gift-close-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 110, 169, 0.6);
+        }
+
+        .gift-close-btn:active {
+            transform: scale(0.98);
+        }
+
+        .screenshot-instruction {
+            background: rgba(255, 110, 169, 0.2);
+            border: 2px dashed #ff6ea9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        /* Danh sách yêu thương */
+        .love-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+        }
+
+        .love-list li {
+            padding: 15px 20px;
+            background: linear-gradient(135deg, rgba(255, 110, 169, 0.2), rgba(139, 92, 246, 0.2));
+            border-left: 4px solid #ff6ea9;
+            border-radius: 10px;
+            font-size: 1.05em;
+            transition: all 0.3s;
+            color: #eef2ff;
+            animation: slideIn 0.5s ease-out;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .love-list li:nth-child(1) { animation-delay: 0.05s; }
+        .love-list li:nth-child(2) { animation-delay: 0.1s; }
+        .love-list li:nth-child(3) { animation-delay: 0.15s; }
+        .love-list li:nth-child(4) { animation-delay: 0.2s; }
+        .love-list li:nth-child(5) { animation-delay: 0.25s; }
+        .love-list li:nth-child(6) { animation-delay: 0.3s; }
+        .love-list li:nth-child(7) { animation-delay: 0.35s; }
+        .love-list li:nth-child(8) { animation-delay: 0.4s; }
+        .love-list li:nth-child(9) { animation-delay: 0.45s; }
+        .love-list li:nth-child(10) { animation-delay: 0.5s; }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .love-list li:hover {
+            background: linear-gradient(135deg, rgba(255, 110, 169, 0.35), rgba(139, 92, 246, 0.35));
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(255, 110, 169, 0.2);
+        }
+
+        /* Nút bấm */
+        .btn {
+            background: linear-gradient(135deg, #ff6ea9, #ff9fc2);
+            color: #0c0c12;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 110, 169, 0.4);
+            margin: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+            z-index: -1;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 110, 169, 0.6);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-group {
+            text-align: center;
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(180deg, #151a2b, #0e1226);
+            margin: 5% auto;
+            padding: 40px;
+            border: 2px solid #ff6ea9;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 650px;
+            box-shadow: 0 20px 60px rgba(255, 110, 169, 0.4);
+            animation: slideUp 0.5s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            color: #ff6ea9;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #ffd166;
+            transform: scale(1.2);
+        }
+
+        .modal h2 {
+            background: linear-gradient(90deg, #ff6ea9, #ffd166);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+        }
+
+        .modal p {
+            color: #c9d3ff;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .modal ul {
+            margin-left: 20px;
+            color: #c9d3ff;
+        }
+
+        .modal ul li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        /* Hiệu ứng tim */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2em;
+            animation: float 2s ease-out forwards;
+            z-index: 999;
+        }
+
+        @keyframes float {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120px) translateX(50px) scale(0.5);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+            }
+
+            section h2 {
+                font-size: 1.8em;
+            }
+
+            .countdown {
+                font-size: 1em;
+            }
+
+            .memories {
+                grid-template-columns: 1fr;
+            }
+
+            .love-list {
+                grid-template-columns: 1fr;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1em;
+                margin: 8px;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(180deg, rgba(21, 26, 43, 0.5), rgba(14, 18, 36, 0.8));
+            margin-top: 60px;
+            border-top: 2px solid #ff6ea9;
+        }
+
+        footer p {
+            font-size: 1.1em;
+            color: #c9d3ff;
+            margin: 10px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .decoration {
+            font-size: 2em;
+            margin: 15px 0;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .decoration:nth-child(2) { animation-delay: 0.1s; }
+        .decoration:nth-child(3) { animation-delay: 0.2s; }
+        .decoration:nth-child(4) { animation-delay: 0.3s; }
+
+        .special-text {
+            font-size: 1.3em;
+            line-height: 2;
+            color: #c9d3ff;
+            text-align: center;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎄 GIÁNG SINH YÊU THƯƠNG 🎄</h1>
+        <p class="subtitle">✨ Dành tặng cho người tôi yêu ✨</p>
+        <div class="countdown">
+            ⏰ Còn <span id="days">0</span> ngày đến Giáng sinh! 🎅
+        </div>
+        <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Bật/Tắt nhạc nền">
+            <span class="music-icon">🎵</span>
+            <span class="music-text">Nhạc nền</span>
+        </button>
+    </header>
+
+    <!-- Video Banner -->
+    <div class="video-banner">
+        <video class="banner-video" autoplay muted loop playsinline>
+            <source src="media/vo-iu4.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <div class="container">
+        <!-- Phần về chúng ta -->
+        <section>
+            <h2>💫 Về Chúng Ta</h2>
+            <p class="special-text">
+                Em là ánh sáng sáng nhất trong cuộc sống anh. 
+                <br>Mỗi khoảnh khắc bên em đều là khoảnh khắc quý giá nhất. 
+                <br><br>
+                Anh muốn dành trang web này để nói với em rằng: 
+                <br>Em là tất cả những gì anh cần, và anh yêu em vô cùng!
+                <br><br>
+                💚 Chúc mừng Giáng sinh, em yêu! 💚
+            </p>
+        </section>
+
+        <!-- Kỷ niệm đẹp -->
+        <section>
+            <h2>📸 Những Kỷ Niệm Đẹp</h2>
+            <div class="memories">
+                <div class="memory-card">
+                    <h3>💕 Lần đầu gặp nhau</h3>
+                    <p>Anh vẫn nhớ rõ ánh mắt em lần đầu tiên. Trái tim anh đã biết ngay rằng em là người đó.</p>
+                </div>
+                <div class="memory-card">
+                    <h3>😊 Nụ cười của em</h3>
+                    <p>Nụ cười của em là điều làm anh hạnh phúc nhất. Em không cần phải làm gì cả, chỉ cần cười.</p>
+                </div>
+                <div class="memory-card">
+                    <h3>🤝 Những lúc cùng nhau</h3>
+                    <p>Dù là đang ở nhà hay đi chơi, anh luôn thấy bình yên khi có em bên cạnh.</p>
+                </div>
+                <div class="memory-card">
+                    <h3>🌟 Giấc mơ chung</h3>
+                    <p>Anh mơ về một tương lai dài với em, nơi chúng ta xây dựng những kỷ niệm thêm.</p>
+                </div>
+            </div>
+
+            <!-- Gallery ảnh -->
+            <h2 style="margin-top: 50px;">📷 Bộ Sưu Tập Ảnh Kỷ Niệm</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <img src="images/1.jpg" alt="Kỷ niệm 1" onclick="openImageModal(this.src)">
+                    <p class="gallery-caption">Khoảnh khắc đặc biệt 1</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/2.jpg" alt="Kỷ niệm 2" onclick="openImageModal(this.src)">
+                    <p class="gallery-caption">Khoảnh khắc đặc biệt 2</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/3.jpg" alt="Kỷ niệm 3" onclick="openImageModal(this.src)">
+                    <p class="gallery-caption">Khoảnh khắc đặc biệt 3</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/4.jpg" alt="Kỷ niệm 4" onclick="openImageModal(this.src)">
+                    <p class="gallery-caption">Khoảnh khắc đặc biệt 4</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="images/anh01.jpg" alt="Kỷ niệm 5" onclick="openImageModal(this.src)">
+                    <p class="gallery-caption">Khoảnh khắc đặc biệt 5</p>
+                </div>
+            </div>
+
+            <!-- Video Giáng sinh -->
+            <h2 style="margin-top: 50px;">🎬 Video Giáng Sinh</h2>
+            <div class="video-container">
+                <div class="video-player">
+                    <video controls>
+                        <source src="media/vo-iu.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p class="video-caption">💚 Một điều gì đó của chúng ta 💚</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lý do yêu -->
+        <section>
+            <h2>💕 Lý Do Anh Yêu Em</h2>
+            <ul class="love-list">
+                <li>💚 Vì em là người hiểu anh nhất</li>
+                <li>✨ Vì nụ cười em có thể làm tan chảy trái tim anh</li>
+                <li>🌸 Vì em luôn ở bên anh trong những lúc khó khăn</li>
+                <li>😍 Vì em quá tuyệt vời và xinh đẹp</li>
+                <li>🎯 Vì em là mục đích sống của anh</li>
+                <li>💎 Vì em có tấm lòng vàng và tình yêu vô hạn</li>
+                <li>💑 Vì em là người anh muốn dành cả đời mình cho</li>
+                <li>🌈 Vì em làm anh trở thành phiên bản tốt nhất của chính anh</li>
+                <li>⭐ Vì em là tất cả những gì anh cần</li>
+                <li>❤️ Vì anh yêu em, từ từ hết cơn sức từ</li>
+            </ul>
+        </section>
+
+        <!-- Lời nhắn -->
+        <section>
+            <h2>💌 Lời Nhắn Tặng Em</h2>
+            <p class="special-text">
+                "Em yêu, tôi không có lời nào hay hơn để nói về tình yêu của tôi dành cho em. 
+                <br>Tôi chỉ biết rằng: mỗi ngày khi thức dậy, việc đầu tiên tôi làm là tìm kiếm em, 
+                <br>và tôi vô cùng biết ơn vì em ở đó. 
+                <br><br>
+                Chúc mừng Giáng sinh! Mong em luôn vui, luôn khỏe, 
+                <br>và yêu anh như anh yêu em!"
+            </p>
+        </section>
+
+        <!-- Phần Quà Giáng Sinh -->
+        <section>
+            <h2>🎁 Quà Giáng Sinh Của Vợ Yêu 🎁</h2>
+            <p style="text-align: center; color: #c9d3ff; font-size: 1.1em; margin-bottom: 30px;">
+                💝 Chồng yêu đã chuẩn bị những món quà đặc biệt cho vợ! Hãy mở các hộp quà để khám phá bí mật 💝
+            </p>
+            
+            <div class="gifts-container">
+                <div class="gift-box" id="giftBox1" onclick="openGift(1)">
+                    <div class="gift-box-top">
+                        <div class="gift-bow"></div>
+                    </div>
+                    <div class="gift-box-front">
+                        <p class="gift-number">Hộp 1</p>
+                    </div>
+                </div>
+
+                <div class="gift-box" id="giftBox2" onclick="openGift(2)">
+                    <div class="gift-box-top">
+                        <div class="gift-bow"></div>
+                    </div>
+                    <div class="gift-box-front">
+                        <p class="gift-number">Hộp 2</p>
+                    </div>
+                </div>
+
+                <div class="gift-box" id="giftBox3" onclick="openGift(3)">
+                    <div class="gift-box-top">
+                        <div class="gift-bow"></div>
+                    </div>
+                    <div class="gift-box-front">
+                        <p class="gift-number">Hộp 3</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="btn-group">
+            <button class="btn" onclick="openModal('message')">💌 Lời Nhắn Đặc Biệt</button>
+            <button class="btn" onclick="openModal('future')">🌟 Tương Lai Của Chúng Ta</button>
+            <button class="btn" onclick="createHearts()">💕 Tạo Pháo Hoa Tim</button>
+        </div>
+    </div>
+
+    <!-- Modal Lời nhắn -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('message')">&times;</span>
+            <h2>💌 Lời Nhắn Đặc Biệt</h2>
+            <p>
+                Em, anh muốn nói rằng, nếu được chọn lại, anh sẽ chọn em hàng triệu lần. 
+                Không có gì trong thế giới này quý giá bằng em.
+            </p>
+            <p>
+                Anh yêu em với toàn bộ trái tim của mình, và anh muốn dành phần đời còn lại để yêu em, 
+                chăm sóc em, và làm em hạnh phúc mỗi ngày.
+            </p>
+            <p>
+                Cảm ơn em vì đã là một phần của cuộc đời anh. 
+                Cảm ơn em vì tất cả những yêu thương, những lúc bên anh, 
+                và những nụ cười đã làm nên ngày hôm nay của anh.
+            </p>
+            <p style="text-align: center; margin-top: 30px; font-size: 1.4em; color: #ff6ea9; font-weight: bold;">
+                ❤️ Anh yêu em, mãi mãi! ❤️
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Tương lai -->
+    <div id="futureModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('future')">&times;</span>
+            <h2>🌟 Tương Lai Của Chúng Ta</h2>
+            <p>
+                Anh mơ về một tương lai đơn giản nhưng đầy ý nghĩa bên em:
+            </p>
+            <ul>
+                <li>🏡 Xây dựng một gia đình hạnh phúc và ấm áp</li>
+                <li>☀️ Dành mỗi sáng thức dậy bên em</li>
+                <li>✈️ Khám phá thế giới cùng nhau</li>
+                <li>🍽️ Chia sẻ những bữa cơm tình cảm</li>
+                <li>😄 Cười cùng nhau trong những lúc vui vẻ</li>
+                <li>💪 Vượt qua những khó khăn cùng nhau</li>
+                <li>📸 Tạo ra những kỷ niệm tuyệt vời không bao giờ quên</li>
+                <li>💑 Yêu thương em mỗi ngày, mãi mãi</li>
+            </ul>
+            <p style="text-align: center; margin-top: 30px; font-style: italic; color: #ffd166;">
+                "Em là tương lai mà anh muốn có!" 💫
+            </p>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="image-close" onclick="closeImageModal()">&times;</span>
+        <div class="image-modal-content">
+            <img id="modalImage" src="" alt="Full size image">
+        </div>
+    </div>
+
+    <!-- Gift Modal -->
+    <div id="giftModal" class="gift-modal">
+        <div class="gift-modal-content">
+            <h2 id="giftTitle">🎁 Quà Giáng Sinh 🎁</h2>
+            <p id="giftMessage">Nội dung quà</p>
+            <p id="giftAmount" class="gift-amount" style="display: none;"></p>
+            <div id="giftInstruction" class="screenshot-instruction">
+                📸 Hãy chụp ảnh hộp quà và gửi cho chồng yêu để nhận quà thêm nhé! 💝
+            </div>
+            <button class="gift-close-btn" onclick="closeGiftModal()">Đóng Hộp Quà</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="decoration">🎄</div>
+        <div class="decoration">⛄</div>
+        <div class="decoration">🎅</div>
+        <p>Với tất cả tình yêu của anh dành cho em</p>
+        <p>Happy Christmas 2025 🎄 Chúc mừng Giáng sinh, em yêu! 💚</p>
+        <p style="margin-top: 20px; color: #ff6ea9; font-weight: 600; letter-spacing: 1px;">
+            ❤️ 💕 ❤️ 💕 ❤️ 💕 ❤️
+        </p>
+    </footer>
+
+    <!-- Background Music -->
+    <audio id="backgroundMusic" autoplay>
+        <source src="audio/nhacnen.mp3" type="audio/mpeg">
+        <source src="audio/nhacnen2.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // Tạo tuyết rơi
+        function createSnowflakes() {
+            const snowflakeCount = 30;
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.textContent = '❄️';
+                snowflake.style.left = Math.random() * window.innerWidth + 'px';
+                snowflake.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                snowflake.style.opacity = Math.random() * 0.5 + 0.5;
+                document.body.appendChild(snowflake);
+                
+                setTimeout(() => snowflake.remove(), (Math.random() * 3 + 4) * 1000);
+            }
+        }
+
+        // Đếm ngược Giáng sinh
+        function updateCountdown() {
+            const today = new Date();
+            const christmas = new Date(today.getFullYear(), 11, 25); // 25/12
+            
+            if (today > christmas) {
+                christmas.setFullYear(christmas.getFullYear() + 1);
+            }
+            
+            const diff = christmas - today;
+            const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('days').textContent = days;
+        }
+
+        // Modal
+        function openModal(type) {
+            let modalId = type === 'message' ? 'messageModal' : 'futureModal';
+            document.getElementById(modalId).style.display = 'flex';
+            createHearts();
+        }
+
+        function closeModal(type) {
+            let modalId = type === 'message' ? 'messageModal' : 'futureModal';
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Image Modal
+        function openImageModal(imageSrc) {
+            const imageModal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modalImage.src = imageSrc;
+            imageModal.classList.add('show');
+            document.body.style.overflow = 'hidden';
+            createHearts();
+        }
+
+        function closeImageModal() {
+            const imageModal = document.getElementById('imageModal');
+            imageModal.classList.remove('show');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Đóng modal khi ấn ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const imageModal = document.getElementById('imageModal');
+                if (imageModal.classList.contains('show')) {
+                    closeImageModal();
+                }
+            }
+        });
+
+        // Music Control
+        function toggleMusic() {
+            const audio = document.getElementById('backgroundMusic');
+            const musicBtn = document.getElementById('musicBtn');
+            
+            if (audio.paused) {
+                audio.play().catch(error => {
+                    console.log('Không thể phát nhạc:', error);
+                    // Một số trình duyệt yêu cầu tương tác người dùng để phát audio
+                });
+                musicBtn.classList.remove('paused');
+                localStorage.setItem('musicPlaying', 'true');
+            } else {
+                audio.pause();
+                musicBtn.classList.add('paused');
+                localStorage.setItem('musicPlaying', 'false');
+            }
+        }
+
+        // Auto-play music with user permission
+        function autoPlayMusic() {
+            const audio = document.getElementById('backgroundMusic');
+            const musicBtn = document.getElementById('musicBtn');
+            const isMusicPlaying = localStorage.getItem('musicPlaying') !== 'false';
+            
+            if (isMusicPlaying) {
+                audio.play().catch(error => {
+                    console.log('Auto-play bị chặn. Nhấn nút nhạc để bắt đầu.');
+                });
+                musicBtn.classList.remove('paused');
+            } else {
+                musicBtn.classList.add('paused');
+            }
+
+            // Xử lý playlist - khi một bài kết thúc, tự động phát bài tiếp theo
+            const playlist = [
+                'audio/nhacnen.mp3',
+                'audio/nhacnen2.mp3'
+            ];
+
+            let currentTrack = 0;
+
+            audio.addEventListener('ended', function() {
+                currentTrack = (currentTrack + 1) % playlist.length;
+                audio.src = playlist[currentTrack];
+                audio.load();
+                
+                if (!musicBtn.classList.contains('paused')) {
+                    audio.play().catch(error => {
+                        console.log('Không thể phát nhạc tiếp theo:', error);
+                    });
+                }
+            });
+        }
+
+        // Gift Box Control
+        let giftOpened = false;
+
+        function openGift(giftNumber) {
+            if (giftOpened) {
+                // Nếu đã mở một hộp rồi, hiện thông báo
+                showGiftWarning();
+                return;
+            }
+
+            const giftModal = document.getElementById('giftModal');
+            const giftTitle = document.getElementById('giftTitle');
+            const giftMessage = document.getElementById('giftMessage');
+            const giftAmount = document.getElementById('giftAmount');
+            
+            let title = '';
+            let message = '';
+            let amount = '';
+
+            if (giftNumber === 1) {
+                title = '🎉 Chúc Mừng Vợ Yêu! 🎉';
+                message = 'Chúc mừng vợ nhận được';
+                amount = '300,000 VND 💚';
+            } else if (giftNumber === 2) {
+                title = '💌 Lời Nhắn Yêu Thương 💌';
+                message = 'Bạn muốn quà chồng yêu tặng, hãy nói với anh biết em muốn gì nhé! 💝';
+                amount = '';
+            } else if (giftNumber === 3) {
+                title = '🎊 Quà Tặng Yêu Thương 🎊';
+                message = 'Vợ đã nhận được';
+                amount = '500,000 VND 💚';
+            }
+
+            giftTitle.textContent = title;
+            giftMessage.textContent = message;
+            
+            if (amount) {
+                giftAmount.textContent = amount;
+                giftAmount.style.display = 'block';
+            } else {
+                giftAmount.style.display = 'none';
+            }
+
+            giftModal.classList.add('show');
+            giftOpened = true;
+            createHearts();
+        }
+
+        function closeGiftModal() {
+            const giftModal = document.getElementById('giftModal');
+            giftModal.classList.remove('show');
+            giftOpened = false;
+        }
+
+        function showGiftWarning() {
+            // Tạo thông báo cảnh báo
+            const warning = document.createElement('div');
+            warning.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #ff6ea9, #ff9fc2);
+                color: #0c0c12;
+                padding: 30px 40px;
+                border-radius: 15px;
+                text-align: center;
+                z-index: 3000;
+                box-shadow: 0 10px 40px rgba(255, 110, 169, 0.6);
+                animation: slideUp 0.5s;
+                max-width: 500px;
+            `;
+            warning.innerHTML = `
+                <h3 style="margin: 0 0 15px 0; font-size: 1.5em;">💝 Hãy Báo Cho Chồng Yêu! 💝</h3>
+                <p style="margin: 0; font-size: 1.1em; font-weight: 600;">
+                    Nếu muốn thêm quà, hãy nói với chồng yêu bạn muốn gì nhé! 💕
+                </p>
+            `;
+            document.body.appendChild(warning);
+
+            // Xóa thông báo sau 3 giây
+            setTimeout(() => {
+                warning.style.animation = 'fadeOut 0.5s';
+                setTimeout(() => warning.remove(), 500);
+            }, 3000);
+        }
+
+        // Thêm animation fadeOut
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Tạo tim bay
+        function createHearts() {
+            const heartCount = 30;
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.textContent = ['💕', '❤️', '💗', '💖'][Math.floor(Math.random() * 4)];
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = Math.random() * window.innerHeight + 'px';
+                heart.style.fontSize = (Math.random() * 1 + 1.5) + 'em';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 2000);
+            }
+        }
+
+        // Close modal khi click bên ngoài
+        window.onclick = function(event) {
+            let messageModal = document.getElementById('messageModal');
+            let futureModal = document.getElementById('futureModal');
+            let imageModal = document.getElementById('imageModal');
+            let giftModal = document.getElementById('giftModal');
+            
+            if (event.target === messageModal) {
+                messageModal.style.display = 'none';
+            }
+            if (event.target === futureModal) {
+                futureModal.style.display = 'none';
+            }
+            if (event.target === imageModal) {
+                imageModal.classList.remove('show');
+            }
+            if (event.target === giftModal) {
+                giftModal.classList.remove('show');
+            }
+        }
+
+        // Khởi tạo
+        window.addEventListener('load', () => {
+            createSnowflakes();
+            updateCountdown();
+            autoPlayMusic();
+            // Tạo tuyết liên tục
+            setInterval(createSnowflakes, 2000);
+        });
+
+        // Thêm sự kiện để tạo tim khi click
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' && e.target.textContent.includes('💕')) {
+                createHearts();
+            }
+        });
+    </script>
+</body>
+</html>
